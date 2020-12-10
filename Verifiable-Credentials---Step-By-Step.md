@@ -57,3 +57,35 @@ If you consoled the diddoc object, you will see something similar to the followi
   keyAgreement: [ '#z6LSku5fknwx7iJCvPG4n5KgCv9Gu5xVLP84AEM49nMX2pJy' ]
 }
 ```
+The did doc is something that can be stored somewhere. In most scenario, the did doc is something that the actor will generate and then give to a credentialing authority that will use it to generate a verifiable credential. This credential can then be used to 'prove' the credential holder is in custody of the key material used to generate the DID document. 
+
+First thing you need to do is install `npm install @transmute/ed25519-signature-2018 --save` and `npm install @transmute/vc.js --save`. As the credentialing authority (perhaps a server of some sort), you have to do the following to generate a Verifiable Credential:
+
+```js
+const cred = {
+  "@context": [
+    "https://www.w3.org/2018/credentials/v1",
+    "https://www.w3.org/2018/credentials/examples/v1"
+  ],
+  "id": "http://example.gov/credentials/3732",
+  "type": ["VerifiableCredential", "UniversityDegreeCredential"],
+  "issuer": { "id": "did:example:123" },
+  "issuanceDate": "2020-03-10T04:24:12.164Z",
+  "credentialSubject": {
+    "id": "did:example:456",
+    "degree": {
+      "type": "BachelorDegree",
+      "name": "Bachelor of Science and Arts"
+    }
+  }
+};
+key.id = key.controller + key.id;
+const credential = {
+  ...cred,
+  issuer: { id: didDoc.id },
+  credentialSubject: {
+    ...cred.credentialSubject,
+    id: didDoc.id,
+  },
+};
+```
