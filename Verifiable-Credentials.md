@@ -1,1 +1,0 @@
-How identity is managed with Umqhele.
