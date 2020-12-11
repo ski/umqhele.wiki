@@ -1,4 +1,4 @@
-How to generate Verifiable Credentials
+How to generate Verifiable Credentials to assert privilages.
 
 Firstly generate a ed25519 key-pair which can be found at [Transmute DID Key](https://github.com/transmute-industries/did-key.js):
 ```js
